@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #090d18;
+  color: white;
+}
+header {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-bottom: 1px solid #20283a;
+  gap: 12px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg,#8c79ff,#40d9ef);
+  background-clip: text;
+  color: transparent;
+}
+.status {
+  font-size: 11px;
+  color: #65e5a0;
+  margin-left: auto;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px 18px;
+}
+h1 { font-size: 34px; margin-bottom: 8px; }
+.subtitle { color: #929bb0; margin-bottom: 30px; }
+.tabs {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+.tabs button, .action {
+  background: #171e30;
+  border: 1px solid #303c54;
+  color: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.tabs button.active {
+  background: #6354d9;
+  border-color: #6354d9;
+}
+.panel {
+  background: #111827;
+  border: 1px solid #28334a;
+  border-radius: 18px;
+  padding: 18px;
+}
+.chat {
+  min-height: 290px;
+  max-height: 440px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+.message {
+  padding: 13px 16px;
+  border-radius: 14px;
+  max-width: 90%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.user {
+  background: #5144bb;
+  align-self: flex-end;
+}
+.bot {
+  background: #202b40;
+  align-self: flex-start;
+}
+.input-area {
+  display: flex;
+  gap: 9px;
+}
+input, textarea {
+  background: #090f1e;
+  color: white;
+  border: 1px solid #303c54;
+  border-radius: 12px;
+  padding: 14px;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+}
+.send {
+  background: #7162ed;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  padding: 0 19px;
+  font-size: 20px;
+  cursor: pointer;
+}
+.section { display: none; }
+.section.active { display: block; }
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  margin: 12px 0;
+}
+.action {
+  background: #6354d9;
+  border: none;
+  width: 100%;
+  font-size: 15px;
+  margin-top: 8px;
+}
+.note {
+  color: #929bb0;
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+footer {
+  text-align: center;
+  padding: 35px 10px;
+  color: #69748b;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ NOVA AI</div>
+  <div class="status">● DEMO MODE</div>
+</header>
+
+<main>
+  <h1>What can I help you with?</h1>
+  <p class="subtitle">Your ideas. Your creativity. Your AI.</p>
+
+  <div class="tabs">
+    <button class="active" onclick="showTab('chat',this)">Chat</button>
+    <button onclick="showTab('images',this)">Images</button>
+    <button onclick="showTab('videos',this)">Videos</button>
+  </div>
+
+  <section id="chat" class="section active">
+    <div class="panel">
+      <div class="chat" id="messages">
+        <div class="message bot">
+          Hey! I'm NOVA AI.
+
+          I'm your personal AI assistant. What would you like to do today?
+        </div>
+      </div>
+      <div class="input-area">
+        <input id="prompt" placeholder="Message NOVA AI..."
+        onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="send" onclick="sendMessage()">➤</button>
+      </div>
+      <p class="note">NOVA is currently running in demo mode. Connect an AI service to enable real AI answers.</p>
+    </div>
+  </section>
+
+  <section id="images" class="section">
+    <div class="panel">
+      <h2>Image Creator</h2>
+      <p>Describe the picture you want NOVA to create.</p>
+      <textarea id="imagePrompt" placeholder="A futuristic city at sunset..."></textarea>
+      <button class="action" onclick="demo('Image')">Generate Image</button>
+      <p class="note">Image generation will be connected in a later development step.</p>
+    </div>
+  </section>
+
+  <section id="videos" class="section">
+    <div class="panel">
+      <h2>Video Creator</h2>
+      <p>Describe the video you want to bring to life.</p>
+      <textarea id="videoPrompt" placeholder="A cinematic video of a spaceship flying through space..."></textarea>
+      <button class="action" onclick="demo('Video')">Generate Video</button>
+      <p class="note">Video generation will be connected in a later development step.</p>
+    </div>
+  </section>
+</main>
+
+<footer>✦ NOVA AI · YOUR PERSONAL AI ASSISTANT</footer>
+
+<script>
+function showTab(id,button) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+
+function sendMessage() {
+  const input = document.getElementById('prompt');
+  const chat = document.getElementById('messages');
+  const text = input.value.trim();
+  if(!text) return;
+
+  addMessage(text,'user');
+  input.value='';
+
+  setTimeout(()=>{
+    addMessage("Thanks for your message! I'm currently in demo mode. My real AI brain will be connected soon. For now, I can show you how the NOVA chat interface works.",'bot');
+  },500);
+}
+
+function addMessage(text,type) {
+  const chat=document.getElementById('messages');
+  const div=document.createElement('div');
+  div.className='message '+type;
+  div.textContent=text;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function demo(type) {
+  const id=type==='Image'?'imagePrompt':'videoPrompt';
+  const value=document.getElementById(id).value.trim();
+  if(!value) {
+    alert('Please describe what you want to create first.');
+    return;
+  }
+  alert(type+' Creator is coming soon! Your prompt has been entered successfully.');
+}
+</script>
+
+</body>
+</html>
